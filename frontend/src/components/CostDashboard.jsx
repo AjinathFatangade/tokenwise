@@ -140,6 +140,49 @@ export default function CostDashboard({
       {/* Charts */}
       <SpendCharts analysis={analysis} />
 
+      {/* Individual vs Sequential Strategy Table */}
+      {analysis.strategySeries?.length > 0 && (
+        <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+          <div className="mb-4">
+            <h2 className="text-base font-semibold text-white">
+              Individual vs. Combined Sequential Scenarios
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-400">
+              Compare what each lever saves alone against the baseline versus what it saves in our
+              strict sequential pipeline without double-counting.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[540px] text-left text-xs">
+              <thead className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+                <tr>
+                  <th className="py-2.5 pr-4 font-semibold">Optimization Lever</th>
+                  <th className="px-4 py-2.5 text-right font-semibold">Standalone (vs. Baseline)</th>
+                  <th className="px-4 py-2.5 text-right font-semibold">Sequential (Actual)</th>
+                  <th className="py-2.5 pl-4 text-right font-semibold">Remaining Monthly Bill</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/70">
+                {analysis.strategySeries.map((row) => (
+                  <tr key={row.key} className="hover:bg-slate-800/25">
+                    <td className="py-2.5 pr-4 font-medium text-slate-200">{row.label}</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-cyan-300/85">
+                      −{formatExactUsd(row.standaloneSavings)}
+                    </td>
+                    <td className="px-4 py-2.5 text-right font-mono font-semibold text-emerald-400">
+                      −{formatExactUsd(row.sequentialSavings)}
+                    </td>
+                    <td className="py-2.5 pl-4 text-right font-mono text-slate-100">
+                      {formatExactUsd(row.remainingAfter)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       {/* Double-Counting Transparency Callout */}
       {doubleCountingCheck && doubleCountingCheck.doubleCountingPrevented > 0 && (
         <div className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/50 p-5 sm:flex-row sm:items-center sm:justify-between">
