@@ -25,7 +25,7 @@ export default function Navbar() {
           onClick={handleLinkClick}
           className="flex items-center gap-2.5 text-slate-100 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-md"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-400/30 bg-emerald-500/10 text-emerald-400">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-b bg-emerald-500/10 text-emerald-400">
             <Gauge className="h-4 w-4" aria-hidden="true" />
           </span>
           <span className="text-base font-semibold tracking-tight">TokenWise</span>
